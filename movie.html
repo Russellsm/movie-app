@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>Cinematic — Movie</title><link rel="stylesheet" href="css/styles.css"></head>
+<body data-theme="dark">
+  <header class="site-header"><a class="logo" href="index.html"><span class="mark">C</span> Cinematic</a></header>
+  <main class="container">
+    <section id="movieDetail" class="card"></section>
+  </main>
+  <footer class="footer">@ Russell's Cinematic</footer>
+
+  <script src="js/tmdb.js"></script>
+  <script src="js/utils.js"></script>
+  <script>
+  (async function(){
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id');
+    const detailEl = document.getElementById('movieDetail');
+    if(!id){ detailEl.innerHTML = '<p>No movie specified.</p>'; return; }
+
+    // First try custom movies
+    const custom = JSON.parse(localStorage.getItem('customMovies')||'[]').find(m=>String(m.id)===String(id));
+    if(custom){
+      detailEl.innerHTML = `
+        <div class="movie-detail-grid">
+          <img class="poster-large" src="${custom.poster||''}" alt="${escapeHtml(custom.title)}" />
+          <div>
+            <h2>${escapeHtml(custom.title)} <span class="rating">⭐ ${custom.rating||'—'}</span></h2>
+            <p class="muted">Custom movie • Developer supplied</p>
+            <p>${escapeHtml(custom.description||'')}</p>
+            <p><strong>Cast:</strong> ${escapeHtml(custom.cast||'—')}</p>
+            <div class="card-actions">
+              <a class="btn primary" href="player.html?id=${encodeURIComponent(custom.id)}">Watch</a>
+              <a class="btn secondary" href="${custom.videoUrl||'#'}" target="_blank" rel="noopener">Download</a>
+              <button id="addWL" class="btn">Add to Watch Later</button>
+            </div>
+          </div>
+        </div>`;
+      document.getElementById('addWL').addEventListener('click', ()=> { addToWatchLater(custom); alert('Added to Watch Later'); });
+      return;
+    }
+
+    // Else TMDB
+    try {
+      const details = await getMovieDetails(id);
+      const credits = details.credits || { cast: [] };
+      const actors = (credits.cast || []).slice(0,8).map(c=>c.name).join(', ');
+      detailEl.innerHTML = `
+        <div class="movie-detail-grid">
+          <img class="poster-large" src="${details.poster_path ? imageBase + details.poster_path : ''}" alt="${escapeHtml(details.title)}" />
+          <div>
+            <h2>${escapeHtml(details.title)} <span class="rating">⭐ ${details.vote_average || '—'}</span></h2>
+            <p class="muted">${details.release_date || ''} • ${details.runtime || '—'} min • ${ (details.genres||[]).map(g=>g.name).join(', ')}</p>
+            <p>${escapeHtml(details.overview||'')}</p>
+            <p><strong>Cast:</strong> ${escapeHtml(actors)}</p>
+            <div class="card-actions">
+              <a class="btn primary" href="player.html?id=${encodeURIComponent(details.id)}">Watch</a>
+              <button id="downloadBtn" class="btn secondary">Download</button>
+              <button id="addWL" class="btn">Add to Watch Later</button>
+            </div>
+          </div>
+        </div>
+        <h3 style="margin-top:18px">Related</h3>
+        <div id="related" class="movies-grid"></div>
+      `;
+      document.getElementById('addWL').addEventListener('click', ()=> { addToWatchLater({ id: details.id, title: details.title, poster_path: details.poster_path }); alert('Added to Watch Later'); });
+      document.getElementById('downloadBtn').addEventListener('click', ()=> alert('Download not provided by TMDB — provide legal links or developer video URLs'));
+
+      // related
+      const recs = await getMovieRecommendations(id);
+      renderMoviesToContainer(recs.results || [], document.getElementById('related'));
+    } catch(err) {
+      console.error(err);
+      detailEl.innerHTML = '<p>Failed to load movie details.</p>';
+    }
+  })();
+  </script>
+</body>
+</html>

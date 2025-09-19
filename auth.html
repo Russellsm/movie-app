@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cinematic — Auth</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-theme="dark">
+  <header class="site-header">
+    <a class="logo" href="index.html"><span class="mark">C</span> Cinematic</a>
+  </header>
+
+  <main class="container">
+    <section class="auth-box card">
+      <h2 id="authTitle">Sign In</h2>
+      <form id="authForm" class="form-stack">
+        <input id="email" type="email" placeholder="Email" required />
+        <input id="username" type="text" placeholder="Username" required />
+        <input id="password" type="password" placeholder="Password" required />
+        <div class="row">
+          <button id="authSubmit" class="btn primary">Sign In</button>
+          <button id="toggleAuth" type="button" class="btn">Switch to Register</button>
+        </div>
+        <p class="muted small"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">@ Russell's Cinematic</footer>
+  
+  <script src="js/app.js"></script>
+</body>
+
+</html>

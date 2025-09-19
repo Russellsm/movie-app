@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cinematic — Search</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-theme="dark">
+  <header class="site-header"><a class="logo" href="index.html"><span class="mark">C</span> Cinematic</a>
+    <nav class="main-nav" aria-label="Primary navigation">
+      <!-- Desktop nav links -->
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="search.html" class="nav-link">Search</a>
+      <a href="add-movie.html" class="nav-link">Add Movie</a>
+      <a href="auth.html" id="navAuth" class="nav-link">Sign In</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="card">
+      <h2 id="searchTitle">Search</h2>
+      <div id="searchResults" class="movies-grid"></div>
+      <input type="Search" placeholder="Search" id="search">
+    </section>
+  </main>
+  <footer class="footer">@ Russell's Cinematic</footer>
+
+
+
+  <script src="js/tmdb.js"></script>
+  <script src="js/utils.js"></script>
+
+
+  <script>
+    (async function () {
+      const params = new URLSearchParams(location.search);
+      const q = params.get('q') || '';
+      document.getElementById('searchTitle').textContent = q ? `Results for "${q}"` : 'Search';
+      if (!q) return;
+      try {
+        const data = await searchMovies(q);
+        renderMoviesToContainer(data.results || [], document.getElementById('searchResults'));
+      } catch (e) { console.error(e); document.getElementById('searchResults').innerText = 'Search failed.'; }
+    })();
+  </script>
+</body>
+
+</html>

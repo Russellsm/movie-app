@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cinematic — Home</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body data-theme="dark">
+  <header class="site-header">
+    <button id="hamburger" class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <a class="logo" href="index.html"><span class="mark">C</span> Cinematic</a>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <!-- Desktop nav links -->
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="search.html" class="nav-link">Search</a>
+      <a href="add-movie.html" class="nav-link">Add Movie</a>
+      <a href="auth.html" id="navAuth" class="nav-link">Sign In</a>
+    </nav>
+
+    <div class="header-controls">
+      <!-- your search and mode toggle -->
+      <div class="search-inline">
+        <input id="homeSearchInput" placeholder="Search movies..." />
+        <button id="homeSearchBtn" class="btn small">Search</button>
+      </div>
+      <button id="themeToggle" class="btn small">Mode</button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Welcome to Cinematic</h1>
+      </div>
+      <div id="profileChip" class="chip">Not signed in</div>
+    </section>
+
+    <section class="layout">
+      <aside class="sidebar">
+        <h3>Categories</h3>
+        <div id="categories" class="chips"></div>
+
+        <h3 style="margin-top:18px">Watch Later</h3>
+        <div id="watchLaterSmall" class="watch-list"></div>
+      </aside>
+
+      <section class="main-col">
+        <div class="section card">
+          <div class="section-head">
+            <h2>Movies</h2>
+            <div>
+              <button id="loadMore" class="btn">Load more</button>
+            </div>
+          </div>
+          <div id="movies" class="movies-grid"></div>
+        </div>
+
+        <div class="section card">
+          <h2>Recently Watched</h2>
+          <div id="recently" class="movies-grid small-cards"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">@ Russell's Cinematic</footer>
+
+  <script src="js/tmdb.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // small home search behavior
+    document.getElementById('homeSearchBtn').addEventListener('click', () => {
+      const q = document.getElementById('homeSearchInput').value.trim();
+      if (!q) return alert('Type in a search term');
+      location.href = `search.html?q=${encodeURIComponent(q)}`;
+    });
+  </script>
+</body>
+
+</html>

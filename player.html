@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cinematic — Player</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-theme="dark">
+  <header class="site-header"><a class="logo" href="index.html"><span class="mark">C</span> Cinematic</a></header>
+  <main class="container">
+    <section class="card">
+      <div id="playerMeta"></div>
+      <video id="moviePlayer" controls crossorigin playsinline
+        style="width:100%;max-height:60vh;border-radius:8px;background:#000;">
+        <source id="playerSource" src="" type="video/mp4">
+        Your browser does not support HTML5 video.
+      </video>
+    </section>
+  </main>
+  <footer class="footer">@ Russell's Cinematic</footer>
+  <script src="js/tmdb.js"></script>
+  <script src="js/player.js"></script>
+</body>
+
+</html>

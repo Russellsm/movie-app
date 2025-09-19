@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Cinematic — Add Movie</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-theme="dark">
+  <header class="site-header"><a class="logo" href="index.html"><span class="mark">C</span> Cinematic</a></header>
+  <main class="container">
+    <section class="card">
+      <h2>Add Custom Movie (Developer)</h2>
+      <form id="addMovieForm" class="form-stack">
+        <input id="m_title" placeholder="Title" required />
+        <textarea id="m_description" placeholder="Description"></textarea>
+        <input id="m_cast" placeholder="Actors (comma separated)" />
+        <input id="m_poster" placeholder="Poster URL (optional)" />
+        <input id="m_video" placeholder="Video URL (mp4 or m3u8) - optional" />
+        <input id="m_rating" placeholder="Rating (0-10)" />
+        <div class="row">
+          <button class="btn primary" type="submit">Add Movie</button>
+          <button id="clearCustom" type="button" class="btn">Clear All Custom</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <footer class="footer">@ Russell's Cinematic</footer>
+
+  <script src="add-movie.js"></script>
+</body>
+
+</html>
